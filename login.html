@@ -57,9 +57,51 @@
       main { padding: 30px 22px; border-radius: 20px; }
       h1 { font-size: 26px; }
     }
+  
+    body { display: flex; flex-direction: column; align-items: center; padding: 0 0 32px; }
+    main { margin: auto; }
+    .navbar {
+      position: sticky; top: 0; z-index: 2; width: 100%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      padding: 16px max(24px, calc((100vw - 1400px) / 2));
+      background: #172536; border-bottom: 1px solid #30445e;
+    }
+    .brand { color: #fff; font: 900 22px Arial, sans-serif; letter-spacing: 1px; text-decoration: none; }
+    .nav-links, .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-links a { display: inline-block; margin: 0; padding: 7px 10px; color: #c3d3e5; text-decoration: none; font-size: 14px; font-weight: 700; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: #f5c20a; }
+    .control-btn { min-height: 36px; padding: 5px 12px; background: #22354c; border: 1px solid #38516d; color: #fff; border-radius: 20px; font-size: 12px; }
+    body.light { background: #f1f3f6; color: #20242a; }
+    body.light main { background: #fff; border-color: #d4d9e0; }
+    body.light input { background: #f4f5f7; color: #20242a; border-color: #d4d9e0; }
+    body.light button.alt, body.light main a { color: #303744; }
+    @media (max-width: 650px) {
+      .navbar { justify-content: center; gap: 10px; padding: 12px; }
+      .nav-links { justify-content: center; gap: 2px; }
+      main { margin: 28px auto; width: min(515px, calc(100% - 32px)); }
+    }
+    @media (max-width: 900px) { .navbar { flex-wrap: wrap; } }
   </style>
 </head>
 <body>
+  <header class="navbar">
+    <a class="brand" href="index.html#home" aria-label="Moataz home">MOATAZ</a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+      <a href="index.html#about" data-ar="عني" data-en="About">عني</a>
+      <a href="index.html#skills" data-ar="مهاراتي" data-en="Skills">مهاراتي</a>
+      <a href="index.html#projects" data-ar="مشاريعي" data-en="Projects">مشاريعي</a>
+      <a href="index.html#goals" data-ar="أهدافي" data-en="Goals">أهدافي</a>
+      <a href="index.html#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+      <a href="login.html" aria-current="page" data-ar="تسجيل الدخول" data-en="Log in">تسجيل الدخول</a>
+    </nav>
+
+    <div class="controls">
+      <button class="control-btn" id="langBtn" type="button">AR / EN</button>
+      <button class="control-btn" id="themeBtn" type="button" aria-label="Toggle theme">☀</button>
+    </div>
+  </header>
   <main>
     <div class="logo" aria-hidden="true">M</div>
     <h1>تسجيل الدخول</h1>
@@ -129,6 +171,24 @@
     });
 
     $("logoutBtn").addEventListener("click", () => db.auth.signOut());
+  </script>
+<script>
+    (() => {
+      let language = "ar";
+      document.getElementById("langBtn").addEventListener("click", () => {
+        language = language === "ar" ? "en" : "ar";
+        document.documentElement.lang = language;
+        document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+        document.querySelectorAll(".nav-links [data-ar]").forEach(link => {
+          link.textContent = link.dataset[language];
+        });
+        document.getElementById("langBtn").textContent = language === "ar" ? "AR / EN" : "EN / AR";
+      });
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        const light = document.body.classList.toggle("light");
+        document.getElementById("themeBtn").textContent = light ? "☾" : "☀";
+      });
+    })();
   </script>
 </body>
 </html>
