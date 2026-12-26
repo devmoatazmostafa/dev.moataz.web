@@ -244,10 +244,25 @@
     });
     renderLanguage();
 
-    document.getElementById("themeBtn").addEventListener("click", () => {
-      const light = document.body.classList.toggle("light");
+    const themeKey = "moataz-theme";
+    function readTheme() {
+      try { return localStorage.getItem(themeKey) === "light" ? "light" : "dark"; }
+      catch { return "dark"; }
+    }
+    function applyTheme(theme) {
+      const light = theme === "light";
+      document.body.classList.toggle("light", light);
       document.getElementById("themeBtn").textContent = light ? "☾" : "☀";
+    }
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const theme = document.body.classList.contains("light") ? "dark" : "light";
+      try { localStorage.setItem(themeKey, theme); } catch {}
+      applyTheme(theme);
     });
+    window.addEventListener("storage", event => {
+      if (event.key === themeKey) applyTheme(readTheme());
+    });
+    applyTheme(readTheme());
   })();
   </script>
 </body>
