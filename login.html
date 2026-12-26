@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تسجيل الدخول | Moataz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 18px;
+      background: #0b0b0d; color: #f5f5f5; font-family: "Cairo", sans-serif; }
+    main { width: min(400px, 100%); padding: 28px; background: #151519;
+      border: 1px solid #303037; border-radius: 20px; }
+    h1 { margin: 0 0 16px; font-size: 28px; }
+    form { display: grid; gap: 12px; }
+    label { display: grid; gap: 4px; font-size: 14px; }
+    input, button { font: inherit; padding: 10px 14px; border-radius: 12px; border: 1px solid #303037; }
+    input { background: #1d1d22; color: #f5f5f5; }
+    button { cursor: pointer; font-weight: 700; background: #f5c20a; color: #111; border-color: #f5c20a; }
+    button.alt { background: transparent; color: #f5f5f5; }
+    #msg { min-height: 1.8em; color: #f5c20a; }
+    a { color: #a7a7ae; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>حسابك</h1>
+
+    <form id="form">
+      <label id="nameRow">الاسم (للحساب الجديد بس)
+        <input id="name" autocomplete="name">
+      </label>
+      <label>البريد الإلكتروني
+        <input id="email" type="email" required autocomplete="email" dir="ltr">
+      </label>
+      <label>كلمة السر
+        <input id="password" type="password" required minlength="8" autocomplete="current-password" dir="ltr">
+      </label>
+      <button type="submit">تسجيل الدخول</button>
+      <button type="button" class="alt" id="signupBtn">إنشاء حساب جديد</button>
+    </form>
+
+    <div id="account" hidden>
+      <p id="welcome"></p>
+      <button type="button" class="alt" id="logoutBtn">تسجيل الخروج</button>
+    </div>
+
+    <p id="msg" role="status"></p>
+    <a href="index.html">الرجوع للموقع</a>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script>
+    // حط هنا بيانات مشروعك من Supabase
+    const SUPABASE_URL = "https://tpezlklcikdcoahwvfsp.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_5xzGV__pQnheD2rREyNH7g_wHHjqofX";
+
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const $ = (id) => document.getElementById(id);
+
+    async function show(session) {
+      $("form").hidden = !!session;
+      $("account").hidden = !session;
+      if (!session) return;
+      const { data } = await db.from("profiles").select("full_name").eq("id", session.user.id).maybeSingle();
+      $("welcome").textContent = "أهلًا " + (data?.full_name || session.user.email);
+    }
+
+    // بيتنفذ أول ما الصفحة تفتح ومع كل دخول أو خروج
+    db.auth.onAuthStateChange((event, session) => setTimeout(() => show(session), 0));
+
+    $("form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("msg").textContent = "لحظة...";
+      const { error } = await db.auth.signInWithPassword({
+        email: $("email").value, password: $("password").value
+      });
+      $("msg").textContent = error ? "فشل الدخول: " + error.message : "";
+    });
+
+    $("signupBtn").addEventListener("click", async () => {
+      if (!$("form").reportValidity()) return;
+      $("msg").textContent = "لحظة...";
+      const { data, error } = await db.auth.signUp({
+        email: $("email").value,
+        password: $("password").value,
+        options: { data: { full_name: $("name").value } }
+      });
+      if (error) $("msg").textContent = "فشل إنشاء الحساب: " + error.message;
+      else $("msg").textContent = data.session ? "تم إنشاء الحساب." : "افتح بريدك وأكد الحساب.";
+    });
+
+    $("logoutBtn").addEventListener("click", () => db.auth.signOut());
+  </script>
+</body>
+</html>
