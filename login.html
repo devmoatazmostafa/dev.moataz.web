@@ -7,32 +7,69 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 18px;
-      background: #0b0b0d; color: #f5f5f5; font-family: "Cairo", sans-serif; }
-    main { width: min(400px, 100%); padding: 28px; background: #151519;
-      border: 1px solid #303037; border-radius: 20px; }
-    h1 { margin: 0 0 16px; font-size: 28px; }
-    form { display: grid; gap: 12px; }
-    label { display: grid; gap: 4px; font-size: 14px; }
-    input, button { font: inherit; padding: 10px 14px; border-radius: 12px; border: 1px solid #303037; }
-    input { background: #1d1d22; color: #f5f5f5; }
-    button { cursor: pointer; font-weight: 700; background: #f5c20a; color: #111; border-color: #f5c20a; }
-    button.alt { background: transparent; color: #f5f5f5; }
-    #msg { min-height: 1.8em; color: #f5c20a; }
-    a { color: #a7a7ae; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 32px 18px; color: #e4edf8; font-family: "Cairo", sans-serif;
+      background: radial-gradient(ellipse at 12% 22%, #10263f 0%, transparent 42%),
+                  radial-gradient(ellipse at 95% 100%, #102339 0%, transparent 38%), #101923;
+      position: relative; isolation: isolate; overflow-x: hidden;
+    }
+    body::before, body::after {
+      content: ""; position: fixed; z-index: -1; pointer-events: none;
+      border: 1px solid #17395e; border-radius: 50%; width: 620px; height: 620px;
+    }
+    body::before { left: -300px; bottom: -130px; }
+    body::after { right: -400px; top: -40px; }
+    main {
+      width: min(515px, 100%); padding: 44px 45px 40px;
+      background: #1b2634; border: 1px solid #304257; border-radius: 24px;
+      box-shadow: 0 18px 55px #0002;
+    }
+    .logo {
+      display: grid; place-items: center; width: 60px; height: 60px;
+      margin: 0 auto 23px; border-radius: 15px; background: #0878ff;
+      color: white; font: 900 36px/1 Arial, sans-serif;
+    }
+    h1 { margin: 0 0 30px; text-align: center; font-size: 30px; font-weight: 900; }
+    form { display: grid; gap: 18px; }
+    label { display: grid; gap: 8px; font-size: 15px; font-weight: 700; }
+    input, button { font: inherit; border-radius: 11px; }
+    input {
+      width: 100%; min-width: 0; padding: 14px 16px; min-height: 56px;
+      background: #16212e; color: #e4edf8; border: 1px solid #304257;
+      font-size: 16px; font-weight: 400;
+    }
+    input:focus-visible, button:focus-visible, a:focus-visible {
+      outline: 2px solid #59a5ff; outline-offset: 3px;
+    }
+    button {
+      cursor: pointer; font-weight: 700; padding: 13px 16px; min-height: 54px;
+      background: #0878ff; color: white; border: 1px solid #0878ff;
+    }
+    button:hover { background: #0069e6; }
+    button.alt { background: transparent; border-color: #38516d; color: #e4edf8; }
+    button.alt:hover { background: #24364b; }
+    #msg { color: #94c4ff; margin: 12px 0; font-size: 14px; }
+    #msg:empty { display: none; }
+    a { display: block; text-align: center; margin-top: 20px; color: #b7c7d9; }
     [hidden] { display: none !important; }
+    @media (max-width: 480px) {
+      main { padding: 30px 22px; border-radius: 20px; }
+      h1 { font-size: 26px; }
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>حسابك</h1>
+    <div class="logo" aria-hidden="true">M</div>
+    <h1>تسجيل الدخول</h1>
 
     <form id="form">
       <label id="nameRow">الاسم (للحساب الجديد بس)
         <input id="name" autocomplete="name">
       </label>
       <label>البريد الإلكتروني
-        <input id="email" type="email" required autocomplete="email" dir="ltr">
+        <input id="email" placeholder="Name@example.com" type="email" required autocomplete="email" dir="ltr">
       </label>
       <label>كلمة السر
         <input id="password" type="password" required minlength="8" autocomplete="current-password" dir="ltr">
