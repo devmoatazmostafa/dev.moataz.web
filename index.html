@@ -503,25 +503,34 @@
        ========================= */
 
     // متغير يحفظ اللغة الحالية للموقع
-    let currentLanguage = "ar";
-
-    // زر تبديل اللغة بين العربية والإنجليزية
-    document.getElementById("langBtn").addEventListener("click", () => {
-      currentLanguage = currentLanguage === "ar" ? "en" : "ar";
+    const languageKey = "moataz-language";
+    function readLanguage() {
+      try { return localStorage.getItem(languageKey) === "en" ? "en" : "ar"; }
+      catch { return "ar"; }
+    }
+    let currentLanguage = readLanguage();
+    function renderLanguage() {
       document.documentElement.lang = currentLanguage;
       document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
-
-      // يغير النصوص التي تحتوي على data-ar و data-en حسب اللغة المختارة
-      document.querySelectorAll("[data-ar][data-en]").forEach((element) => {
+      document.querySelectorAll("[data-ar][data-en]").forEach(element => {
         element.innerHTML = element.dataset[currentLanguage];
       });
-
-      // يغير نص زر اللغة ليظهر اللغة النشطة
       document.getElementById("langBtn").textContent =
         currentLanguage === "ar" ? "AR / EN" : "EN / AR";
+    }
+    document.getElementById("langBtn").addEventListener("click", () => {
+      currentLanguage = currentLanguage === "ar" ? "en" : "ar";
+      try { localStorage.setItem(languageKey, currentLanguage); } catch {}
+      renderLanguage();
     });
+    window.addEventListener("storage", event => {
+      if (event.key === languageKey) {
+        currentLanguage = readLanguage();
+        renderLanguage();
+      }
+    });
+    renderLanguage();
 
-    // زر التبديل بين الوضع الداكن والفاتح
     document.getElementById("themeBtn").addEventListener("click", () => {
       document.body.classList.toggle("light");
       const isLight = document.body.classList.contains("light");
