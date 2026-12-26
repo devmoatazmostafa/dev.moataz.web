@@ -183,7 +183,7 @@
       $("account").hidden = !session;
       if (!session) return;
       const { data } = await db.from("profiles").select("full_name").eq("id", session.user.id).maybeSingle();
-      $("welcome").textContent = "أهلًا " + (data?.full_name || session.user.email);
+      $("welcome").textContent = window.siteText("أهلًا ") + (data?.full_name || session.user.email);
     }
 
     // بيتنفذ أول ما الصفحة تفتح ومع كل دخول أو خروج
@@ -191,23 +191,23 @@
 
     $("form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      $("msg").textContent = "لحظة...";
+      $("msg").textContent = window.siteText("لحظة...");
       const { error } = await db.auth.signInWithPassword({
         email: $("email").value, password: $("password").value
       });
-      $("msg").textContent = error ? "فشل الدخول: " + error.message : "";
+      $("msg").textContent = error ? window.siteText("فشل الدخول: ") + error.message : "";
     });
 
     $("signupBtn").addEventListener("click", async () => {
       if (!$("form").reportValidity()) return;
-      $("msg").textContent = "لحظة...";
+      $("msg").textContent = window.siteText("لحظة...");
       const { data, error } = await db.auth.signUp({
         email: $("email").value,
         password: $("password").value,
         options: { data: { full_name: $("name").value } }
       });
-      if (error) $("msg").textContent = "فشل إنشاء الحساب: " + error.message;
-      else $("msg").textContent = data.session ? "تم إنشاء الحساب." : "افتح بريدك وأكد الحساب.";
+      if (error) $("msg").textContent = window.siteText("فشل إنشاء الحساب: ") + error.message;
+      else $("msg").textContent = data.session ? window.siteText("تم إنشاء الحساب.") : window.siteText("افتح بريدك وأكد الحساب.");
     });
 
     $("logoutBtn").addEventListener("click", () => db.auth.signOut());
@@ -219,6 +219,8 @@
       try { return localStorage.getItem(languageKey) === "en" ? "en" : "ar"; }
       catch { return "ar"; }
     }
+    const translations = {"أهلًا ":"Welcome, ","لحظة...":"Please wait...","فشل الدخول: ":"Login failed: ","فشل إنشاء الحساب: ":"Account creation failed: ","تم إنشاء الحساب.":"Account created.","افتح بريدك وأكد الحساب.":"Check your email to confirm your account."};
+    window.siteText = text => readLanguage() === "en" ? (translations[text] ?? text) : text;
     let currentLanguage = readLanguage();
     function renderLanguage() {
       document.documentElement.lang = currentLanguage;
