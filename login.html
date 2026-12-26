@@ -144,29 +144,29 @@
   </header>
   <main>
     <div class="logo" aria-hidden="true">M</div>
-    <h1>تسجيل الدخول</h1>
+    <h1 data-ar="تسجيل الدخول" data-en="Log in">تسجيل الدخول</h1>
 
     <form id="form">
-      <label id="nameRow">الاسم (للحساب الجديد بس)
+      <label id="nameRow"><span data-ar="الاسم (للحساب الجديد بس)" data-en="Name (for new accounts)">الاسم (للحساب الجديد بس)</span>
         <input id="name" autocomplete="name">
       </label>
-      <label>البريد الإلكتروني
+      <label><span data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</span>
         <input id="email" placeholder="Name@example.com" type="email" required autocomplete="email" dir="ltr">
       </label>
-      <label>كلمة السر
+      <label><span data-ar="كلمة السر" data-en="Password">كلمة السر</span>
         <input id="password" type="password" required minlength="8" autocomplete="current-password" dir="ltr">
       </label>
-      <button type="submit">تسجيل الدخول</button>
-      <button type="button" class="alt" id="signupBtn">إنشاء حساب جديد</button>
+      <button type="submit" data-ar="تسجيل الدخول" data-en="Log in">تسجيل الدخول</button>
+      <button type="button" class="alt" id="signupBtn" data-ar="إنشاء حساب جديد" data-en="Create an account">إنشاء حساب جديد</button>
     </form>
 
     <div id="account" hidden>
       <p id="welcome"></p>
-      <button type="button" class="alt" id="logoutBtn">تسجيل الخروج</button>
+      <button type="button" class="alt" id="logoutBtn" data-ar="تسجيل الخروج" data-en="Log out">تسجيل الخروج</button>
     </div>
 
     <p id="msg" role="status"></p>
-    <a href="index.html">الرجوع للموقع</a>
+    <a href="index.html" data-ar="الرجوع للموقع" data-en="Back to site">الرجوع للموقع</a>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -213,22 +213,40 @@
     $("logoutBtn").addEventListener("click", () => db.auth.signOut());
   </script>
 <script>
-    (() => {
-      let language = "ar";
-      document.getElementById("langBtn").addEventListener("click", () => {
-        language = language === "ar" ? "en" : "ar";
-        document.documentElement.lang = language;
-        document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
-        document.querySelectorAll(".nav-links [data-ar]").forEach(link => {
-          link.textContent = link.dataset[language];
-        });
-        document.getElementById("langBtn").textContent = language === "ar" ? "AR / EN" : "EN / AR";
+  (() => {
+    const languageKey = "moataz-language";
+    function readLanguage() {
+      try { return localStorage.getItem(languageKey) === "en" ? "en" : "ar"; }
+      catch { return "ar"; }
+    }
+    let currentLanguage = readLanguage();
+    function renderLanguage() {
+      document.documentElement.lang = currentLanguage;
+      document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-ar][data-en]").forEach(element => {
+        element.innerHTML = element.dataset[currentLanguage];
       });
-      document.getElementById("themeBtn").addEventListener("click", () => {
-        const light = document.body.classList.toggle("light");
-        document.getElementById("themeBtn").textContent = light ? "☾" : "☀";
-      });
-    })();
+      document.getElementById("langBtn").textContent =
+        currentLanguage === "ar" ? "AR / EN" : "EN / AR";
+    }
+    document.getElementById("langBtn").addEventListener("click", () => {
+      currentLanguage = currentLanguage === "ar" ? "en" : "ar";
+      try { localStorage.setItem(languageKey, currentLanguage); } catch {}
+      renderLanguage();
+    });
+    window.addEventListener("storage", event => {
+      if (event.key === languageKey) {
+        currentLanguage = readLanguage();
+        renderLanguage();
+      }
+    });
+    renderLanguage();
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const light = document.body.classList.toggle("light");
+      document.getElementById("themeBtn").textContent = light ? "☾" : "☀";
+    });
+  })();
   </script>
 </body>
 </html>
