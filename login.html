@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>تسجيل الدخول | Moataz</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Exo+2:wght@900&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     body {
@@ -89,6 +89,38 @@
     ::-webkit-scrollbar-thumb { background: #f5c20a; border: 2px solid #151519; border-radius: 12px; }
     ::-webkit-scrollbar-thumb:hover { background: #ffd74a; }
     ::-webkit-scrollbar-corner { background: #151519; }
+  
+    /* شريط التنقل بنفس شكل الموقع في الوضعين */
+    .navbar {
+      position: sticky; top: 12px; z-index: 10;
+      width: min(1120px, calc(100% - 28px)); margin: 12px auto 0;
+      padding: 10px 16px; gap: 14px; border: 1px solid #303037;
+      border-radius: 22px; background: #151519ee;
+      backdrop-filter: blur(16px); box-shadow: 0 18px 50px #0005;
+    }
+    .navbar a { display: inline-block; margin: 0; text-decoration: none; text-align: start; }
+    .navbar .brand { color: #f5f5f5; font: 900 21px "Exo 2", Arial, sans-serif; }
+    .navbar .nav-links { gap: 6px; }
+    .navbar .nav-links a { padding: 7px 12px; border-radius: 30px; color: #a7a7ae; font-size: 13px; }
+    .navbar .nav-links a:hover, .navbar .nav-links a[aria-current="page"] {
+      color: #111; background: #f5c20a;
+    }
+    .navbar .control-btn {
+      min-height: 0; padding: 7px 12px; border: 1px solid #303037;
+      border-radius: 30px; background: #1d1d22; color: #f5f5f5;
+      font-weight: 800; font-size: 12px;
+    }
+    .navbar .control-btn:hover { border-color: #f5c20a; }
+    body.light {
+      background: radial-gradient(circle at 12% 8%, #f5c20a25, transparent 28rem), #f4f4f5;
+      color: #171719;
+    }
+    body.light .navbar { background: #ffffffee; border-color: #dedee2; box-shadow: 0 18px 50px #00000012; }
+    body.light .navbar .brand { color: #171719; }
+    body.light .navbar .nav-links a { color: #62626b; }
+    body.light .navbar .nav-links a:hover, body.light .navbar .nav-links a[aria-current="page"] { color: #111; }
+    body.light .navbar .control-btn { background: #f0f0f2; border-color: #dedee2; color: #171719; }
+    @media (max-width: 900px) { .navbar { justify-content: center; } }
   </style>
 </head>
 <body>
