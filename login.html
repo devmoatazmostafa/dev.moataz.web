@@ -134,6 +134,28 @@
     main::-webkit-scrollbar { width: 12px; }
     main::-webkit-scrollbar-track { background: #151519; }
     main::-webkit-scrollbar-thumb { background: #f5c20a; border: 2px solid #151519; border-radius: 12px; }
+  
+    /* شريط التمرير بجوار الكارت */
+    .login-scroll {
+      width: min(540px, calc(100% - 32px)); min-height: 0;
+      flex: 0 1 auto; margin: 32px auto 0;
+      overflow-y: auto; overflow-x: hidden; direction: rtl;
+      padding-left: 8px; scrollbar-color: #f5c20a transparent;
+    }
+    .login-scroll main {
+      width: 100%; margin: 0; overflow: visible;
+      direction: ltr;
+    }
+    html[dir="rtl"] .login-scroll main { direction: rtl; }
+    .login-scroll::-webkit-scrollbar { width: 12px; }
+    .login-scroll::-webkit-scrollbar-track { background: transparent; }
+    .login-scroll::-webkit-scrollbar-thumb {
+      background: #f5c20a; border: 2px solid transparent;
+      background-clip: padding-box; border-radius: 12px;
+    }
+    @supports selector(::-webkit-scrollbar) {
+      .login-scroll { scrollbar-color: auto; }
+    }
   </style>
 </head>
 <body>
@@ -155,6 +177,7 @@
       <button class="control-btn" id="themeBtn" type="button" aria-label="Toggle theme">☀</button>
     </div>
   </header>
+  <div class="login-scroll" tabindex="0" role="region" aria-label="Login form / نموذج تسجيل الدخول">
   <main>
     <div class="logo" aria-hidden="true">M</div>
     <h1 data-ar="تسجيل الدخول" data-en="Log in">تسجيل الدخول</h1>
@@ -181,6 +204,7 @@
     <p id="msg" role="status"></p>
     <a href="index.html" data-ar="الرجوع للموقع" data-en="Back to site">الرجوع للموقع</a>
   </main>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script>
