@@ -122,6 +122,18 @@
     body.light .navbar .control-btn { background: #f0f0f2; border-color: #dedee2; color: #171719; }
     @media (max-width: 900px) { .navbar { justify-content: center; } }
       main { margin-top: 32px; }
+  
+    /* التمرير داخل كارت تسجيل الدخول */
+    body { height: 100dvh; min-height: 0; }
+    main {
+      min-height: 0; flex: 0 1 auto; overflow-y: auto;
+      margin: 32px auto 0;
+      scrollbar-color: #f5c20a #151519;
+      scrollbar-width: auto;
+    }
+    main::-webkit-scrollbar { width: 12px; }
+    main::-webkit-scrollbar-track { background: #151519; }
+    main::-webkit-scrollbar-thumb { background: #f5c20a; border: 2px solid #151519; border-radius: 12px; }
   </style>
 </head>
 <body>
