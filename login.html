@@ -210,12 +210,9 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="admin.js"></script>
   <script>
-    // حط هنا بيانات مشروعك من Supabase
-    const SUPABASE_URL = "https://tpezlklcikdcoahwvfsp.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_5xzGV__pQnheD2rREyNH7g_wHHjqofX";
-
-    const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const db = window.db;
     const $ = (id) => document.getElementById(id);
 
     async function show(session) {
