@@ -123,38 +123,38 @@
     @media (max-width: 900px) { .navbar { justify-content: center; } }
       main { margin-top: 32px; }
   
-    /* التمرير داخل كارت تسجيل الدخول */
+    /* Scrollbar beside the rounded login card */
     body { height: 100dvh; min-height: 0; }
-    main {
-      min-height: 0; flex: 0 1 auto; overflow-y: auto;
-      margin: 32px auto 0;
-      scrollbar-color: #f5c20a #151519;
-      scrollbar-width: auto;
-    }
-    main::-webkit-scrollbar { width: 12px; }
-    main::-webkit-scrollbar-track { background: #151519; }
-    main::-webkit-scrollbar-thumb { background: #f5c20a; border: 2px solid #151519; border-radius: 12px; }
-  
-    /* شريط التمرير بجوار الكارت */
-    .login-scroll {
+    .login-layout {
+      display: flex; direction: ltr; align-items: stretch; gap: 8px;
       width: min(540px, calc(100% - 32px)); min-height: 0;
       flex: 0 1 auto; margin: 32px auto 0;
-      overflow-y: auto; overflow-x: hidden; direction: rtl;
-      padding-left: 8px; scrollbar-color: #f5c20a transparent;
     }
-    .login-scroll main {
-      width: 100%; margin: 0; overflow: visible;
-      direction: ltr;
+    .login-scroll {
+      flex: 1 1 0; min-width: 0; min-height: 0; overflow-y: auto;
+      overflow-x: hidden; scrollbar-width: none; direction: ltr;
+      background: #171719; border: 1px solid #35352f; border-radius: 24px;
+      box-shadow: 0 18px 55px #0002;
     }
-    html[dir="rtl"] .login-scroll main { direction: rtl; }
-    .login-scroll::-webkit-scrollbar { width: 12px; }
-    .login-scroll::-webkit-scrollbar-track { background: transparent; }
-    .login-scroll::-webkit-scrollbar-thumb {
-      background: #f5c20a; border: 2px solid transparent;
-      background-clip: padding-box; border-radius: 12px;
+    .login-scroll::-webkit-scrollbar { display: none; }
+    .login-layout .login-scroll main {
+      width: 100%; margin: 0; border: 0; border-radius: 0;
+      background: transparent; box-shadow: none; overflow: visible; direction: ltr;
     }
-    @supports selector(::-webkit-scrollbar) {
-      .login-scroll { scrollbar-color: auto; }
+    html[dir="rtl"] .login-layout .login-scroll main { direction: rtl; }
+    body.light .login-scroll { background: #f1f1f3; border-color: #dedee2; }
+    .scroll-rail {
+      position: relative; width: 10px; flex: 0 0 10px;
+      background: transparent; border-radius: 8px; touch-action: none;
+      cursor: pointer; user-select: none;
+    }
+    .scroll-rail[hidden] { display: none !important; }
+    .scroll-thumb {
+      position: absolute; top: 0; left: 2px; width: 6px;
+      min-height: 24px; border-radius: 8px; background: #f5c20a;
+    }
+    .scroll-rail:focus-visible, .login-scroll:focus-visible {
+      outline: 2px solid #f5c20a; outline-offset: 2px;
     }
   </style>
 </head>
@@ -177,7 +177,9 @@
       <button class="control-btn" id="themeBtn" type="button" aria-label="Toggle theme">☀</button>
     </div>
   </header>
-  <div class="login-scroll" tabindex="0" role="region" aria-label="Login form / نموذج تسجيل الدخول">
+  <div class="login-layout">
+    <div class="scroll-rail" role="scrollbar" tabindex="0" aria-label="Scroll login form" aria-controls="loginScroll" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><span class="scroll-thumb"></span></div>
+    <div class="login-scroll" id="loginScroll" tabindex="0" role="region" aria-label="Login form / نموذج تسجيل الدخول">
   <main>
     <div class="logo" aria-hidden="true">M</div>
     <h1 data-ar="تسجيل الدخول" data-en="Log in">تسجيل الدخول</h1>
@@ -204,6 +206,7 @@
     <p id="msg" role="status"></p>
     <a href="index.html" data-ar="الرجوع للموقع" data-en="Back to site">الرجوع للموقع</a>
   </main>
+  </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -301,6 +304,70 @@
     });
     applyTheme(readTheme());
   })();
+  </script>
+  <script>
+    (() => {
+      const panel = document.getElementById("loginScroll");
+      const rail = document.querySelector(".scroll-rail");
+      const thumb = rail.querySelector(".scroll-thumb");
+      let drag = null;
+      function dimensions() {
+        const height = panel.clientHeight;
+        const total = panel.scrollHeight;
+        const range = Math.max(0, total - height);
+        const thumbHeight = Math.min(height, Math.max(24, height * height / Math.max(total, 1)));
+        return { range, thumbHeight, travel: Math.max(0, height - thumbHeight) };
+      }
+      function update() {
+        const { range, thumbHeight, travel } = dimensions();
+        rail.hidden = range <= 1;
+        const fraction = range ? panel.scrollTop / range : 0;
+        thumb.style.height = thumbHeight + "px";
+        thumb.style.transform = "translateY(" + (fraction * travel) + "px)";
+        rail.setAttribute("aria-valuenow", String(Math.round(fraction * 100)));
+      }
+      function moveTo(y) {
+        const { range, travel } = dimensions();
+        if (travel) panel.scrollTop = Math.max(0, Math.min(1, y / travel)) * range;
+      }
+      rail.addEventListener("pointerdown", event => {
+        if (event.button !== 0) return;
+        const { thumbHeight } = dimensions();
+        const rect = rail.getBoundingClientRect();
+        const onThumb = event.target === thumb;
+        drag = { id: event.pointerId, offset: onThumb ? event.clientY - thumb.getBoundingClientRect().top : thumbHeight / 2 };
+        rail.setPointerCapture(event.pointerId);
+        rail.focus({ preventScroll: true });
+        moveTo(event.clientY - rect.top - drag.offset);
+        event.preventDefault();
+      });
+      rail.addEventListener("pointermove", event => {
+        if (drag && drag.id === event.pointerId) {
+          moveTo(event.clientY - rail.getBoundingClientRect().top - drag.offset);
+        }
+      });
+      function stop(event) { if (drag && drag.id === event.pointerId) drag = null; }
+      rail.addEventListener("pointerup", stop);
+      rail.addEventListener("pointercancel", stop);
+      rail.addEventListener("lostpointercapture", stop);
+      rail.addEventListener("keydown", event => {
+        const amounts = { ArrowDown: 40, ArrowUp: -40, PageDown: panel.clientHeight, PageUp: -panel.clientHeight };
+        if (event.key in amounts) panel.scrollTop += amounts[event.key];
+        else if (event.key === "Home") panel.scrollTop = 0;
+        else if (event.key === "End") panel.scrollTop = panel.scrollHeight;
+        else return;
+        event.preventDefault();
+      });
+      panel.addEventListener("scroll", update, { passive: true });
+      if ("ResizeObserver" in window) {
+        const observer = new ResizeObserver(update);
+        observer.observe(panel);
+        observer.observe(panel.querySelector("main"));
+      }
+      window.addEventListener("resize", update);
+      window.addEventListener("load", update);
+      update();
+    })();
   </script>
 </body>
 </html>
