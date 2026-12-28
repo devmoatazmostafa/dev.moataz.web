@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="الموقع الشخصي والسيرة الذاتية لمعتز مصطفى، متعلم تطوير الويب وطامح ليصبح Full Stack Developer ويؤسس شركته الخاصة.">
   <title>Moataz Mostafa | Full Stack Developer</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
   <!-- استيراد خطوط عربية وإنجليزية مناسبة للتصميم -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -376,6 +377,11 @@
       html::-webkit-scrollbar-thumb:hover { background: #ffd74a; }
       html::-webkit-scrollbar-button { display: none; }
     }
+  </style>
+  <style>
+    /* اللوجو مكان كلمة MOATAZ (النص باقي لقارئ الشاشة) */
+    header .brand { display:inline-block !important; flex-shrink:0; width:148px; height:32px; font-size:0 !important; background:url("logo-dark.svg") center / contain no-repeat !important; }
+    body.light header .brand { background-image:url("logo-light.svg") !important; }
   </style>
 </head>
 

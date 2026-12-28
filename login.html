@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>تسجيل الدخول | Moataz</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Exo+2:wght@900&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
@@ -156,6 +157,11 @@
     .scroll-rail:focus-visible, .login-scroll:focus-visible {
       outline: 2px solid #f5c20a; outline-offset: 2px;
     }
+  </style>
+  <style>
+    /* اللوجو مكان كلمة MOATAZ (النص باقي لقارئ الشاشة) */
+    header .brand { display:inline-block !important; flex-shrink:0; width:148px; height:32px; font-size:0 !important; background:url("logo-dark.svg") center / contain no-repeat !important; }
+    body.light header .brand { background-image:url("logo-light.svg") !important; }
   </style>
 </head>
 <body>
