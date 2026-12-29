@@ -107,16 +107,20 @@
     }
   }
   async function loadPublished() {
+    let backend = false;
     try {
-      const response = await fetch("api/content.php", { cache: "no-store" });
-      if (response.ok && (response.headers.get("content-type") || "").includes("application/json")) {
-        const data = await response.json();
-        if (data.version === 1) return { data, backend: true };
+      const response = await fetch("https://tpezlklcikdcoahwvfsp.supabase.co/rest/v1/site_data?key=eq.site&select=value", {
+        headers: { apikey: "sb_publishable_5xzGV__pQnheD2rREyNH7g_wHHjqofX" }, cache: "no-store"
+      });
+      if (response.ok) {
+        backend = true;
+        const rows = await response.json();
+        if (rows[0]?.value?.version === 1) return { data: rows[0].value, backend };
       }
     } catch {}
     const response = await fetch("content.json", { cache: "no-store" });
     if (!response.ok) throw new Error("Content unavailable");
-    return { data: await response.json(), backend: false };
+    return { data: await response.json(), backend };
   }
   window.SiteContent = { describe, readNav, apply, loadPublished };
   const script = document.currentScript;

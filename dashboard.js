@@ -189,12 +189,10 @@
     draft = normalize(published); saveDraft(); renderAll();
   });
   $("publish").addEventListener("click", async () => {
-    if (!backend || !confirm("نشر المسودة على خادم PHP؟")) return;
+    if (!backend || !confirm("نشر التعديلات على الموقع؟")) return;
     try {
-      const { data: { session } } = await window.db.auth.getSession();
-      const response = await fetch("api/content.php", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + (session?.access_token || "") }, body: JSON.stringify(draft) });
-      const result = await response.json();
-      if (!response.ok || !result.ok) throw new Error();
+      const { error } = await window.db.from("site_data").upsert({ key: "site", value: draft });
+      if (error) throw error;
       published = clone(draft); saveDraft(); status("تم نشر المحتوى على الخادم.");
     } catch { status("تعذر النشر. بقيت المسودة محفوظة محليًا."); }
   });
@@ -223,7 +221,7 @@
         const saved = JSON.parse(localStorage.getItem(draftKey) || "null");
         if (valid(saved)) draft = normalize(saved);
       } catch {}
-      $("connection").textContent = backend ? "متصل بخادم PHP. يمكنك نشر المسودة مباشرة." : "وضع الملفات الثابتة. المسودات محلية، والنشر المباشر يحتاج خادم PHP.";
+      $("connection").textContent = backend ? "متصل بقاعدة البيانات. اضغط نشر ليظهر التعديل للزوار." : "تعذر الاتصال بقاعدة البيانات. المسودة محفوظة على جهازك.";
       $("publish").disabled = !backend;
       renderAll();
     } catch {
