@@ -1,0 +1,45 @@
+{
+    "version": 1,
+    "pages": {
+        "index": {
+            "e55": {
+                "ar": " مطور ويب متكامل طموح ⚡",
+                "en": " Future Full Stack Developer ⚡"
+            }
+        },
+        "login": {}
+    },
+    "navigation": [
+        {
+            "ar": "الرئيسية",
+            "en": "Home",
+            "href": "#home"
+        },
+        {
+            "ar": "عني",
+            "en": "About",
+            "href": "#about"
+        },
+        {
+            "ar": "خدماتي",
+            "en": "Services",
+            "href": "#services"
+        },
+        {
+            "ar": "أعمالي",
+            "en": "Works",
+            "href": "#projects"
+        },
+        {
+            "ar": "تواصل",
+            "en": "Contact",
+            "href": "#contact"
+        },
+        {
+            "ar": "تسجيل الدخول",
+            "en": "Log in",
+            "href": "login.html"
+        }
+    ],
+    "sections": []
+}

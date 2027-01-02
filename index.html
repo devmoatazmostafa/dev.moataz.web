@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="الموقع الشخصي والسيرة الذاتية لمعتز مصطفى، متعلم تطوير الويب وطامح ليصبح Full Stack Developer ويؤسس شركته الخاصة.">
+  <title>Moataz Mostafa | Full Stack Developer</title>
+  <link rel="icon" type="image/png" href="icon.png">
+
+  <!-- استيراد خطوط عربية وإنجليزية مناسبة للتصميم -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Exo+2:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================
+       1) ألوان وهوية الموقع
+       ========================= */
+    :root {
+      --bg: #0b0b0d;
+      --surface: #151519;
+      --surface-2: #1d1d22;
+      --text: #f5f5f5;
+      --muted: #a7a7ae;
+      --line: #303037;
+      --yellow: #00e57a;
+      --shadow: 0 18px 50px #0005;
+    }
+
+    /* يجعل حساب الأحجام يشمل الحشو والحدود */
+    * { box-sizing: border-box; }
+
+    /* تنسيق عام للصفحة */
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 8%, #00e57a12, transparent 28rem),
+        var(--bg);
+      color: var(--text);
+      font-family: "Cairo", sans-serif;
+      line-height: 1.8;
+      transition: background .25s, color .25s;
+    }
+
+    /* ألوان الوضع الفاتح */
+    body.light {
+      --bg: #f4f4f5;
+      --surface: #ffffff;
+      --surface-2: #f0f0f2;
+      --text: #171719;
+      --muted: #62626b;
+      --line: #dedee2;
+      --shadow: 0 18px 50px #00000012;
+      background:
+        radial-gradient(circle at 12% 8%, #00e57a25, transparent 28rem),
+        var(--bg);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+
+    /* تحديد عرض الموقع في الشاشات الكبيرة */
+    .container { width: min(1120px, calc(100% - 36px)); margin-inline: auto; }
+
+    /* =========================
+       2) شريط التنقل العلوي
+       ========================= */
+    .navbar {
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+      width: min(1120px, calc(100% - 28px));
+      margin: 12px auto 0;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: color-mix(in srgb, var(--surface) 86%, transparent);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+    }
+
+    /* تنسيق الاسم والشعار النصي */
+    .brand {
+      font: 900 21px "Exo 2", sans-serif;
+      letter-spacing: 1px;
+      direction: ltr;
+      white-space: nowrap;
+    }
+    .brand span { color: var(--yellow); }
+
+    /* روابط أقسام السيرة الذاتية */
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      padding: 7px 12px;
+      border-radius: 30px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      transition: .2s;
+    }
+    .nav-links a:hover { color: #111; background: var(--yellow); }
+
+    /* أزرار اللغة والوضع */
+    .controls { display: flex; align-items: center; gap: 8px; }
+    .control-btn {
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 7px 12px;
+      font-weight: 800;
+      font-size: 12px;
+    }
+    .control-btn:hover { border-color: var(--yellow); }
+
+    /* =========================
+       3) القسم الرئيسي Hero
+       ========================= */
+    .hero {
+      min-height: 590px;
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      align-items: center;
+      gap: 50px;
+      padding-block: 78px 60px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--yellow);
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 26px;
+      height: 2px;
+      background: var(--yellow);
+    }
+    h1 {
+      margin: 12px 0;
+      font-size: clamp(38px, 6vw, 68px);
+      line-height: 1.2;
+      font-weight: 900;
+    }
+    h1 span, .highlight { color: var(--yellow); }
+    .hero p { max-width: 650px; color: var(--muted); font-size: 17px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 25px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 30px;
+      padding: 11px 22px;
+      font-weight: 900;
+      border: 1px solid var(--yellow);
+      transition: transform .2s, background .2s;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: var(--yellow); color: #111; }
+    .btn-secondary { color: var(--text); background: transparent; }
+
+    /* دائرة تعريفية بدل صورة شخصية إلى أن يضيف المستخدم صورته */
+    .profile-art {
+      width: min(320px, 75vw);
+      aspect-ratio: 1;
+      margin-inline: auto;
+      display: grid;
+      place-items: center;
+      position: relative;
+      border-radius: 50%;
+      border: 1px solid #00e57a66;
+      background:
+        radial-gradient(circle, #00e57a22 0 35%, transparent 36%),
+        linear-gradient(145deg, var(--surface-2), var(--surface));
+      box-shadow: 0 0 0 14px #00e57a0b, 0 0 65px #00e57a18;
+    }
+    .profile-art::before, .profile-art::after {
+      content: "";
+      position: absolute;
+      border: 1px dashed #00e57a77;
+      border-radius: 50%;
+      inset: -20px;
+      animation: orbit 22s linear infinite;
+    }
+    .profile-art::after { inset: 20px; animation-direction: reverse; animation-duration: 16s; }
+    /* تنسيق الصورة الشخصية داخل الدائرة */
+    .profile-photo {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center center;
+      border: 5px solid #00e57a33;
+      position: relative;
+      z-index: 1;
+    }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+
+    /* =========================
+       4) تنسيق الأقسام العامة
+       ========================= */
+    section.content-section { padding-block: 54px; scroll-margin-top: 100px; }
+    .section-heading { margin-bottom: 24px; }
+    .section-heading small { color: var(--yellow); font-weight: 900; letter-spacing: 1px; }
+    .section-heading h2 { margin: 3px 0; font-size: clamp(27px, 4vw, 38px); }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .panel {
+      padding: 25px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    /* =========================
+       5) نبذة عني والتعليم
+       ========================= */
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 18px; }
+    .about-copy p { color: var(--muted); margin: 0 0 12px; }
+    .info-list { display: grid; gap: 12px; }
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .info-item:last-child { border: 0; padding-bottom: 0; }
+    .info-item span:first-child { color: var(--muted); }
+    .info-item strong { text-align: left; }
+
+    /* =========================
+       6) المهارات ومستوى التعلم
+       ========================= */
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .skill {
+      padding: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+    .skill-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .skill h3 { margin: 0; font: 800 18px "Exo 2", sans-serif; direction: ltr; }
+    .skill em {
+      font-style: normal;
+      color: var(--yellow);
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .skill p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+
+    /* =========================
+       7) المشاريع
+       ========================= */
+    .projects-grid { display: grid; grid-template-columns: minmax(0, 760px); justify-content: start; gap: 16px; }
+    .project-card {
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      transition: transform .2s, border-color .2s;
+    }
+    .project-card:hover { transform: translateY(-4px); border-color: var(--yellow); }
+    .project-cover {
+      min-height: 150px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #00e57a24, #00e57a05), var(--surface-2);
+      color: var(--yellow);
+      font: 900 34px "Exo 2", sans-serif;
+      direction: ltr;
+    }
+    .project-info { padding: 18px; }
+    .project-info h3 { margin: 0 0 5px; }
+    .project-info p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+    .project-link { color: var(--yellow); font-weight: 900; font-size: 13px; }
+
+    /* =========================
+       8) الأهداف والتواصل
+       ========================= */
+    .goals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .goal {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+    .goal b { display: block; color: var(--yellow); font-size: 24px; }
+    .goal p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .contact-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .contact-chip {
+      padding: 10px 15px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: var(--surface-2);
+      font-size: 13px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+    .contact-chip:hover { border-color: var(--yellow); color: var(--yellow); }
+
+    /* =========================
+       9) التذييل
+       ========================= */
+    footer {
+      margin-top: 50px;
+      padding: 24px 0 35px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+    footer strong { color: var(--yellow); }
+
+    /* =========================
+       10) تجاوب الموقع مع الهاتف
+       ========================= */
+    @media (max-width: 800px) {
+      .navbar { flex-wrap: wrap; justify-content: center; }
+      .nav-links { order: 3; justify-content: center; width: 100%; }
+      .hero { grid-template-columns: 1fr; text-align: center; gap: 45px; padding-top: 55px; }
+      .hero p { margin-inline: auto; }
+      .hero-actions { justify-content: center; }
+      .about-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .container { width: min(100% - 24px, 1120px); }
+      .navbar { width: calc(100% - 16px); top: 8px; }
+      .brand { font-size: 18px; }
+      .nav-links a { padding: 6px 8px; font-size: 11px; }
+      .hero { min-height: auto; padding-block: 58px 38px; }
+      .hero p { font-size: 15px; }
+      .profile-art { width: 220px; }
+      .skills-grid, .projects-grid, .goals { grid-template-columns: 1fr; }
+      .panel { padding: 18px; }
+      section.content-section { padding-block: 36px; }
+      .info-item { font-size: 13px; }
+    }
+  
+    /* أيقونات GitHub وDiscord وGmail في روابط التواصل */
+    .contact-icon {
+      width: 18px;
+      height: 18px;
+      display: inline-block;
+      vertical-align: -4px;
+      margin-inline-end: 7px;
+      flex: 0 0 auto;
+    }
+
+
+    /* شريط التمرير بألوان انيرجي */
+    html {
+      overflow-x: clip;
+      --scroll-track: #0b0b0d;
+      scrollbar-color: #00e57a var(--scroll-track);
+      scrollbar-width: auto;
+    }
+    html:has(body.light) { --scroll-track: #f4f4f5; }
+    @supports selector(::-webkit-scrollbar) {
+      html { scrollbar-color: auto; }
+      html::-webkit-scrollbar { width: 12px; height: 12px; }
+      html::-webkit-scrollbar-track, html::-webkit-scrollbar-corner {
+        background: var(--scroll-track);
+      }
+      html::-webkit-scrollbar-thumb {
+        background: #00e57a; border: 3px solid var(--scroll-track); border-radius: 12px;
+      }
+      html::-webkit-scrollbar-thumb:hover { background: #5cffac; }
+      html::-webkit-scrollbar-button { display: none; }
+    }
+  </style>
+  <style>
+    /* اللوجو مكان كلمة MOATAZ (النص باقي لقارئ الشاشة) */
+    header .brand { display:inline-block !important; flex-shrink:0; width:148px; height:32px; font-size:0 !important; background:url("logo-dark.svg") center / contain no-repeat !important; }
+    body.light header .brand { background-image:url("logo-light.svg") !important; }
+  </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/brands.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/fontawesome.min.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="nav.css">
+</head>
+
+<body>
+  <!-- شريط التنقل: روابط الأقسام وأزرار اللغة والوضع -->
+  <header class="navbar">
+    <a class="brand" href="#home" aria-label="Moataz home">MOATAZ</a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+      <a href="#about" data-ar="عني" data-en="About">عني</a>
+      <a href="#services" data-ar="خدماتي" data-en="Services">خدماتي</a>
+      <a href="#projects" data-ar="أعمالي" data-en="Works">أعمالي</a>
+      <a href="#contact" data-ar="تواصل" data-en="Contact">تواصل</a>
+      <a href="login.html" data-ar="تسجيل الدخول" data-en="Log in">تسجيل الدخول</a>
+    </nav>
+
+    <div class="controls">
+      <button class="control-btn" id="langBtn" type="button">AR / EN</button>
+      <button class="control-btn" id="themeBtn" type="button" aria-label="Toggle theme">☀</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- القسم الرئيسي: الاسم والتخصص الحالي وزر استكشاف السيرة -->
+    <section class="hero container" id="home">
+      <div>
+        <div class="eyebrow" data-ar="مرحبًا، أنا" data-en="HELLO, I'M">مرحبًا، أنا</div>
+        <h1 data-ar="معتز <span>مصطفى</span>" data-en="MOATAZ <span>MOSTAFA</span>">معتز <span>مصطفى</span></h1>
+        <h2 class="highlight" style="font-size:clamp(19px,3vw,27px);margin:0 0 12px" data-ar="متعلم تطوير الويب | Full Stack Developer" data-en="Aspiring Full Stack Developer">متعلم تطوير الويب | Full Stack Developer</h2>
+        <p data-ar="أتعلم تطوير الويب وأحب تحويل الأفكار إلى مواقع وتجارب رقمية مفيدة. أعمل على تطوير مهاراتي خطوة بخطوة من خلال التعلم والممارسة وبناء المشاريع." data-en="I am learning web development and enjoy turning ideas into useful websites and digital experiences. I am building my skills step by step through learning, practice, and projects.">أتعلم تطوير الويب وأحب تحويل الأفكار إلى مواقع وتجارب رقمية مفيدة. أعمل على تطوير مهاراتي خطوة بخطوة من خلال التعلم والممارسة وبناء المشاريع.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects" data-ar="شاهد مشاريعي" data-en="View My Projects">شاهد مشاريعي</a>
+          <a class="btn btn-secondary" href="#contact" data-ar="تواصل معي" data-en="Contact Me">تواصل معي</a>
+        </div>
+      </div>
+
+      <!-- صورة شخصية للموقع؛ تم تضمينها داخل الملف لتسهيل نشره -->
+      <div class="profile-art" aria-label="Moataz personal photo">
+        <img class="profile-photo" src="avatar.webp" alt="صورة معتز الشخصية">
+      </div>
+    </section>
+
+    <!-- قسم نبذة عني ومعلومات الدراسة -->
+    <section class="content-section container" id="about">
+      <div class="section-heading">
+        <small>01 / ABOUT</small>
+        <h2 data-ar="نبذة <span class='highlight'>عني</span>" data-en="ABOUT <span class='highlight'>ME</span>">نبذة <span class="highlight">عني</span></h2>
+        <p data-ar="تعرف على خلفيتي واهتماماتي." data-en="A little about my background and interests.">تعرف على خلفيتي واهتماماتي.</p>
+      </div>
+      <div class="about-grid">
+        <article class="panel about-copy">
+          <p data-ar="أنا معتز مصطفى، طالب في المرحلة الإعدادية ومهتم بالبرمجة وتطوير الويب. أتعلم حاليًا أساسيات HTML وCSS، وأسعى إلى تطوير نفسي في مختلف جوانب بناء مواقع الويب." data-en="I am Moataz Mostafa, a middle school student interested in programming and web development. I am currently learning HTML and CSS fundamentals and working toward expanding my skills across web development.">أنا معتز مصطفى، طالب في المرحلة الإعدادية ومهتم بالبرمجة وتطوير الويب. أتعلم حاليًا أساسيات HTML وCSS، وأسعى إلى تطوير نفسي في مختلف جوانب بناء مواقع الويب.</p>
+          <p data-ar="أحب التعلم بالممارسة وتنظيم الكود وتحويل الأفكار إلى مشاريع. هدفي أن أصبح Full Stack Developer، ثم أؤسس شركتي الخاصة في مجال التكنولوجيا." data-en="I enjoy learning by building, writing organized code, and turning ideas into projects. My goal is to become a Full Stack Developer and eventually establish my own technology company.">أحب التعلم بالممارسة وتنظيم الكود وتحويل الأفكار إلى مشاريع. هدفي أن أصبح Full Stack Developer، ثم أؤسس شركتي الخاصة في مجال التكنولوجيا.</p>
+        </article>
+        <aside class="panel info-list">
+          <div class="info-item"><span data-ar="الاسم" data-en="Name">الاسم</span><strong>Moataz Mostafa</strong></div>
+          <div class="info-item"><span data-ar="الدراسة" data-en="Education">الدراسة</span><strong data-ar="طالب بالمرحلة الإعدادية" data-en="Middle School Student">طالب بالمرحلة الإعدادية</strong></div>
+          <div class="info-item"><span data-ar="المجال" data-en="Field">المجال</span><strong data-ar="تطوير الويب" data-en="Web Development">تطوير الويب</strong></div>
+          <div class="info-item"><span data-ar="اللغة" data-en="Languages">اللغة</span><strong data-ar="العربية والإنجليزية" data-en="Arabic & English">العربية والإنجليزية</strong></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- قسم المهارات: نوضح ما يتعلمه الآن ولا نعرض التقنيات المستقبلية كخبرة -->
+    <section class="content-section container" id="skills">
+      <div class="section-heading">
+        <small>02 / SKILLS</small>
+        <h2 data-ar="مهاراتي <span class='highlight'>الحالية</span>" data-en="CURRENT <span class='highlight'>SKILLS</span>">مهاراتي <span class="highlight">الحالية</span></h2>
+        <p data-ar="المهارات التي أتعلمها وأطورها حاليًا." data-en="The skills I am currently learning and developing.">المهارات التي أتعلمها وأطورها حاليًا.</p>
+      </div>
+      <div class="skills-grid">
+        <article class="skill"><div class="skill-top"><h3>HTML5</h3><em data-ar="أتعلم الأساسيات" data-en="LEARNING BASICS">أتعلم الأساسيات</em></div><p data-ar="بناء هيكل صفحات الويب واستخدام العناصر والروابط والصور." data-en="Building web page structure using elements, links, and images.">بناء هيكل صفحات الويب واستخدام العناصر والروابط والصور.</p></article>
+        <article class="skill"><div class="skill-top"><h3>CSS3</h3><em data-ar="قيد التعلم" data-en="IN PROGRESS">قيد التعلم</em></div><p data-ar="تنسيق الصفحات والألوان والتخطيطات وجعل التصميم مناسبًا للشاشات." data-en="Styling pages, colors, layouts, and responsive designs.">تنسيق الصفحات والألوان والتخطيطات وجعل التصميم مناسبًا للشاشات.</p></article>
+        <article class="skill"><div class="skill-top"><h3>GitHub Pages</h3><em data-ar="استخدام أساسي" data-en="BASIC USE">استخدام أساسي</em></div><p data-ar="نشر بعض المشاريع ومشاركتها عبر GitHub Pages." data-en="Publishing and sharing projects using GitHub Pages.">نشر بعض المشاريع ومشاركتها عبر GitHub Pages.</p></article>
+      </div>
+    </section>
+
+    <!-- قسم المشاريع: نعرض المشروع المعروف فقط دون اختراع مشاريع إضافية -->
+    <section class="content-section container" id="projects">
+      <div class="section-heading">
+        <small>03 / PROJECTS</small>
+        <h2 data-ar="مشاريعي <span class='highlight'>العملية</span>" data-en="MY <span class='highlight'>PROJECTS</span>">مشاريعي <span class="highlight">وتطبيقاتي</span></h2>
+        <p data-ar="مشروع أعمل عليه وأطور من خلاله مهاراتي في تطوير الويب." data-en="A project I am building and learning from.">مشروع أعمل عليه وأطور من خلاله مهاراتي في تطوير الويب.</p>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-cover">ENERGY TEAM</div>
+          <div class="project-info">
+            <h3>ENERGY TEAM — Official Website</h3>
+            <p data-ar="موقع تعريفي لفريق تقني، يضم أقسامًا للتعريف بالفريق والرؤية والباقات والتواصل، مع دعم العربية والإنجليزية والوضع الفاتح والداكن." data-en="An official website for a tech-focused team, featuring team information, vision, packages, and contact sections, with Arabic/English and light/dark modes.">موقع تعريفي لفريق تقني، يضم أقسامًا للتعريف بالفريق والرؤية والباقات والتواصل، مع دعم العربية والإنجليزية والوضع الفاتح والداكن.</p>
+            <a class="project-link" href="https://devmoatazmostafa.github.io/energy-website/" target="_blank" rel="noopener noreferrer" data-ar="زيارة المشروع ↗" data-en="Visit Project ↗">زيارة المشروع ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- قسم الأهداف: يعرض الطموحات المستقبلية كأهداف وليست خبرات حالية -->
+    <section class="content-section container" id="goals">
+      <div class="section-heading">
+        <small>04 / GOALS</small>
+        <h2 data-ar="طموحاتي <span class='highlight'>المستقبلية</span>" data-en="FUTURE <span class='highlight'>GOALS</span>">أهدافي <span class="highlight">المستقبلية</span></h2>
+        <p data-ar="أهداف أسعى لتحقيقها مع الاستمرار في التعلم والتطور." data-en="Goals I aim to achieve as I continue learning and growing.">أهداف أسعى لتحقيقها مع الاستمرار في التعلم والتطور.</p>
+      </div>
+      <div class="goals">
+        <article class="goal"><b>01</b><strong>Full Stack Developer</strong><p data-ar="تعلم تطوير الواجهات الأمامية والخلفية وبناء مواقع وتطبيقات ويب متكاملة." data-en="Learn front-end and back-end development and build complete web applications.">تعلم تطوير الواجهات الأمامية والخلفية وبناء مواقع وتطبيقات ويب متكاملة.</p></article>
+        <article class="goal"><b>02</b><strong data-ar="تأسيس شركتي الخاصة" data-en="My Own Company">تأسيس شركتي الخاصة</strong><p data-ar="إنشاء شركة تقنية تقدم حلولًا رقمية ومشاريع مفيدة." data-en="Build a technology company that creates useful digital solutions and projects.">إنشاء شركة تقنية تقدم حلولًا رقمية ومشاريع مفيدة.</p></article>
+        <article class="goal"><b>03</b><strong data-ar="بناء مشاريع مؤثرة" data-en="Meaningful Projects">بناء مشاريع مؤثرة</strong><p data-ar="اكتساب الخبرة وبناء منتجات تساعد الناس وتحوّل الأفكار إلى واقع." data-en="Gain experience and create products that help people and turn ideas into reality.">اكتساب الخبرة وبناء منتجات تساعد الناس وتحوّل الأفكار إلى واقع.</p></article>
+      </div>
+    </section>
+
+    <!-- قسم التواصل وروابط الحسابات -->
+    <section class="content-section container" id="contact">
+      <div class="section-heading">
+        <small>05 / CONTACT</small>
+        <h2 data-ar="خلينا <span class='highlight'>نتواصل</span>" data-en="LET'S <span class='highlight'>CONNECT</span>">خلينا <span class="highlight">نتواصل</span></h2>
+        <p data-ar="يمكنك مشاهدة مشاريعي أو التواصل عبر الروابط التالية." data-en="Explore my work or reach me through the links below.">يمكنك مشاهدة مشاريعي أو التواصل عبر الروابط التالية.</p>
+      </div>
+      <div class="panel">
+        <div class="contact-row">
+          <a class="contact-chip" href="mailto:dev.moataz.mostafa@gmail.com"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2.5 5.5A2.5 2.5 0 0 1 5 3h14a2.5 2.5 0 0 1 2.5 2.5v13A2.5 2.5 0 0 1 19 21H5a2.5 2.5 0 0 1-2.5-2.5v-13ZM5 5l7 5.2L19 5H5Zm14 3-7 5.2L5 8v10.5h14V8Z"/></svg> Gmail ↗</a>
+          <a class="contact-chip" href="https://github.com/devmoatazmostafa" target="_blank" rel="noopener noreferrer"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.05c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.02 3.33 1.54.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.06 1.15a10.6 10.6 0 0 1 5.57 0c2.12-1.45 3.06-1.15 3.06-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.03.75 2.08V22c0 .29.2.64.77.53A11.1 11.1 0 0 0 12 .9Z"/></svg> GitHub ↗</a>
+          <a class="contact-chip" href="https://discord.com/users/1516110409021653196" target="_blank" rel="noopener noreferrer"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.1A18 18 0 0 0 15.3 3.7l-.55 1.12a16.7 16.7 0 0 0-5.5 0L8.7 3.7a18 18 0 0 0-4.4 1.4C1.5 9.2.75 13.2 1.12 17.15a18 18 0 0 0 5.4 2.73l1.16-1.9c-.64-.24-1.25-.55-1.82-.9l.45-.35a12.9 12.9 0 0 0 11.38 0l.45.35c-.57.35-1.18.66-1.82.9l1.16 1.9a18 18 0 0 0 5.4-2.73c.44-4.58-.75-8.55-3.18-12.05ZM8.7 14.7c-1.07 0-1.95-.98-1.95-2.18s.86-2.18 1.95-2.18 1.97.98 1.95 2.18c0 1.2-.86 2.18-1.95 2.18Zm6.6 0c-1.07 0-1.95-.98-1.95-2.18s.86-2.18 1.95-2.18 1.97.98 1.95 2.18c0 1.2-.86 2.18-1.95 2.18Z"/></svg> Discord ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- تذييل بسيط يحمل الاسم والتخصص المستهدف -->
+  <footer>
+    <div class="container"><span data-ar="تصميم وتطوير " data-en="Designed &amp; Built by ">Designed &amp; Built by </span><strong>Moataz Mostafa</strong><span data-ar=" · مطور ويب متكامل طموح ⚡" data-en=" · Future Full Stack Developer ⚡"> · Future Full Stack Developer ⚡</span> · <a href="dashboard.html" data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</a></div>
+  </footer>
+
+  <script>
+    /* =========================
+       وظائف التفاعل في الموقع
+       ========================= */
+
+    // متغير يحفظ اللغة الحالية للموقع
+    const languageKey = "moataz-language";
+    function readLanguage() {
+      try { return localStorage.getItem(languageKey) === "en" ? "en" : "ar"; }
+      catch { return "ar"; }
+    }
+    let currentLanguage = readLanguage();
+    function renderLanguage() {
+      document.documentElement.lang = currentLanguage;
+      document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-ar][data-en]").forEach(element => {
+        element.innerHTML = element.dataset[currentLanguage];
+      });
+      document.getElementById("langBtn").textContent =
+        currentLanguage === "ar" ? "AR / EN" : "EN / AR";
+    }
+    document.getElementById("langBtn").addEventListener("click", () => {
+      currentLanguage = currentLanguage === "ar" ? "en" : "ar";
+      try { localStorage.setItem(languageKey, currentLanguage); } catch {}
+      renderLanguage();
+    });
+    window.addEventListener("storage", event => {
+      if (event.key === languageKey) {
+        currentLanguage = readLanguage();
+        renderLanguage();
+      }
+    });
+    renderLanguage();
+
+    const themeKey = "moataz-theme";
+    function readTheme() {
+      try { return localStorage.getItem(themeKey) === "light" ? "light" : "dark"; }
+      catch { return "dark"; }
+    }
+    function applyTheme(theme) {
+      const light = theme === "light";
+      document.body.classList.toggle("light", light);
+      document.getElementById("themeBtn").textContent = light ? "☾" : "☀";
+    }
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const theme = document.body.classList.contains("light") ? "dark" : "light";
+      try { localStorage.setItem(themeKey, theme); } catch {}
+      applyTheme(theme);
+    });
+    window.addEventListener("storage", event => {
+      if (event.key === themeKey) applyTheme(readTheme());
+    });
+    applyTheme(readTheme());
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="admin.js"></script>
+  <script src="content-model.js" data-site-content="index"></script>
+<script src="motion.js"></script>
+</body>
+</html>
